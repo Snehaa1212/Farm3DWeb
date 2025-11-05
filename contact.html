@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Synthic Fertilizer Company</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .contact-container {
+      background: #fff;
+      border-radius: 10px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1b4332;
+      margin-bottom: 20px;
+    }
+
+    form label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #2d6a4f;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #40916c;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+  <a href="demo.html" class="btn btn-outline-success mt-3 ms-3">← Back to Home</a>
+</nav>
+
+  <div class="contact-container">
+    <h2>Enquiry Form</h2>
+    <form>
+      <label for="name">Name*</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email*</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="phone">Phone*</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+      <label for="date">Preferred Date*</label>
+      <input type="date" id="date" required>
+
+      <label for="location">Select Location*</label>
+      <select id="location" required>
+        <option value="">-- Choose a location --</option>
+        <option>Nashik</option>
+        <option>Pune</option>
+        <option>Mumbai</option>
+      </select>
+
+      <button type="submit">Submit Enquiry</button>
+    </form>
+  </div>
+</body>
+</html>

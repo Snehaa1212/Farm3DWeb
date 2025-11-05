@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIDI Fertilizer - Global Leader in Plant Nutrition</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2d6a4f;
+            --dark-green: #1b4332;
+            --light-green: #52b788;
+            --accent-green: #74c69d;
+            --gold: #d4af37;
+            --cream: #f7f3e9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            overflow-x: hidden;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-green);
+        }
+
+        ::selection {
+            background-color: var(--gold);
+            color: white;
+        }
+
+        ::-moz-selection {
+            background-color: var(--gold);
+            color: white;
+        }
+        
+        /* Fixed Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(29, 67, 50, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(27, 67, 50, 0.98);
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+        
+        .navbar-brand i {
+            color: var(--gold);
+            font-size: 2rem;
+            animation: leafFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes leafFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 0.8rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        
+        .btn-lang {
+            background: linear-gradient(135deg, var(--gold) 0%, #f4d03f 100%);
+            color: var(--dark-green);
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-lang:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Fixed Hero Section */
+        .hero-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.9) 0%, rgba(45, 106, 79, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(116, 198, 157, 0.2) 0%, transparent 50%);
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--cream), transparent);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            color: rgba(255,255,255,0.95);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.8;
+        }
+        
+        .btn-hero {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--primary-green) 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(82, 183, 136, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(82, 183, 136, 0.6);
+            color: white;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            color: white;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .leaf-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .leaf-2 { top: 60%; right: 15%; animation-delay: 2s; }
+        .leaf-3 { bottom: 30%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Scrollable Content Container */
+        .scrollable-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 100vh;
+            background: var(--cream);
+        }
+
+        #our-products {
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        #our-products.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #our-products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&h=120&fit=crop');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        #our-products h2 {
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            font-size: 3rem;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s;
+        }
+
+        #our-products.visible h2 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .overlap-carousel-wrapper {
+            position: relative;
+            padding: 0 60px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out 0.5s, transform 1s ease-out 0.5s;
+        }
+
+        #our-products.visible .overlap-carousel-wrapper {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .overlap-carousel-track {
+            display: flex;
+            gap: -80px;
+            overflow: visible;
+            padding: 20px 0;
+            perspective: 1000px;
+        }
+
+        .overlap-card {
+            min-width: 280px;
+            max-width: 280px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        #our-products.visible .overlap-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #our-products.visible .overlap-card:nth-child(1) { transition-delay: 0.6s; }
+        #our-products.visible .overlap-card:nth-child(2) { transition-delay: 0.7s; }
+        #our-products.visible .overlap-card:nth-child(3) { transition-delay: 0.8s; }
+        #our-products.visible .overlap-card:nth-child(4) { transition-delay: 0.9s; }
+        #our-products.visible .overlap-card:nth-child(5) { transition-delay: 1s; }
+        #our-products.visible .overlap-card:nth-child(6) { transition-delay: 1.1s; }
+        #our-products.visible .overlap-card:nth-child(7) { transition-delay: 1.2s; }
+        #our-products.visible .overlap-card:nth-child(8) { transition-delay: 1.3s; }
+
+        .overlap-card .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            transform: scale(0.85);
+            opacity: 0.7;
+            height: 100%;
+        }
+
+        .overlap-card.center .product-card {
+            transform: scale(1.1);
+            opacity: 1;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .overlap-card.adjacent .product-card {
+            transform: scale(0.95);
+            opacity: 0.85;
+            z-index: 5;
+        }
+
+        .product-card img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            filter: brightness(85%);
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .overlap-card.center .product-card img {
+            filter: brightness(100%);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(100%);
+        }
+
+        .card-img-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .card-img-overlay h5 {
+            color: white;
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--gold);
+            color: var(--dark-green);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(-50%) scale(0.8);
+        }
+
+        #our-products.visible .carousel-nav-btn {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+            transition: opacity 0.6s ease-out 1.4s, transform 0.6s ease-out 1.4s;
+        }
+
+        .carousel-nav-btn:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .carousel-nav-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-nav-btn.next {
+            right: 10px;
+        }
+        
+        .welcome-section {
+            padding: 120px 0;
+            background: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-green) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-green);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        
+        .section-title span {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--primary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-img {
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+
+        .welcome-img:hover {
+            transform: scale(1.02) translateY(-10px);
+        }
+
+        .img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .img-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-green) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .img-container:hover::after {
+            opacity: 0.2;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.9;
+        }
+        
+        .about-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--cream) 100%);
+            position: relative;
+        }
+        
+        .about-section h2 {
+            font-size: 3.5rem;
+            color: var(--dark-green);
+            margin-bottom: 2rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--light-green) 0%, transparent 100%);
+        }
+        
+        .btn-read-more {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-read-more::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-read-more:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-read-more:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(45, 106, 79, 0.5);
+            color: white;
+        }
+        
+        .products-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--cream) 100%);
+            position: relative;
+        }
+
+        .products-section .section-title {
+            color: var(--dark-green);
+        }
+
+        .products-section .section-title::after {
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+        }
+        
+        .products-section .product-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .products-section .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(82, 183, 136, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .products-section .product-card:hover::before {
+            left: 100%;
+        }
+        
+        .products-section .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border-color: var(--light-green);
+        }
+        
+        .products-section .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(82, 183, 136, 0.05) 0%, rgba(116, 198, 157, 0.02) 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .products-section .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-radius: 15px;
+        }
+
+        .products-section .product-card:hover .product-img-wrapper img {
+            transform: scale(1.1);
+        }
+        
+        .products-section .product-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .product-badge {
+            background: linear-gradient(135deg, var(--gold) 0%, #f4d03f 100%);
+            color: var(--dark-green);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .carousel-controls {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .carousel-controls button {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--primary-green);
+            color: var(--dark-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .carousel-controls button:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(45, 106, 79, 0.4);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #0d291e 100%);
+            color: white;
+            padding: 4rem 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--light-green) 50%, var(--gold) 100%);
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: var(--light-green);
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            padding-left: 0;
+            position: relative;
+        }
+
+        .footer a::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover::before {
+            left: 0;
+            opacity: 1;
+            color: var(--gold);
+        }
+        
+        .footer a:hover {
+            color: var(--gold);
+            padding-left: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            padding-left: 0;
+        }
+
+        .social-links a::before {
+            display: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+            padding-left: 0;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer hr {
+            border-color: rgba(255,255,255,0.1);
+            margin: 2rem 0 1rem;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-section h2 {
+                font-size: 2.5rem;
+            }
+
+            .overlap-carousel-wrapper {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 600px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .welcome-img {
+                height: 350px;
+                margin-top: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .btn-hero {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .overlap-carousel-wrapper {
+                padding: 0 20px;
+            }
+
+            .overlap-card {
+                min-width: 240px;
+                max-width: 240px;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.1);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-leaf"></i> SMIDI Fertilizer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <i class="fas fa-leaf floating-leaf leaf-1"></i>
+        <i class="fas fa-seedling floating-leaf leaf-2"></i>
+        <i class="fas fa-spa floating-leaf leaf-3"></i>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Growing a Better Future</h1>
+                <p>SMIDI Fertilizer is a global leader in specialty fertilizers and plant nutrition solutions. We develop innovative products that help growers worldwide maximize crop performance, improve quality, and increase profitability while promoting sustainable agriculture practices.</p>
+                <button class="btn btn-hero">Discover Our Solutions</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="scrollable-content">
+        <section id="our-products" class="text-center">
+            <div class="container">
+                <h2>OUR PRODUCTS</h2>
+
+                <div class="overlap-carousel-wrapper">
+                    <button class="carousel-nav-btn prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="overlap-carousel-track" id="carouselTrack">
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/19-19-19.png" class="card-img" alt="Water Soluble Fertilizers">
+                                <div class="card-img-overlay">
+                                    <h5>Water Soluble Fertilizers</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/onion.jpg" class="card-img" alt="Controlled Release Fertilizers">
+                                <div class="card-img-overlay">
+                                    <h5>Controlled Release Fertilizers</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/12-61-00.png" class="card-img" alt="Specialty Fertilizers">
+                                <div class="card-img-overlay">
+                                    <h5>Specialty Fertilizers</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/R.png" class="card-img" alt="Liquid Fertilizers">
+                                <div class="card-img-overlay">
+                                    <h5>Liquid Fertilizers</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images\00-60-20.png" class="card-img" alt="Foliar Nutrition">
+                                <div class="card-img-overlay">
+                                    <h5>Foliar Nutrition</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/00-52-34.png" class="card-img" alt="Micronutrients">
+                                <div class="card-img-overlay">
+                                    <h5>Micronutrients</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/siliconbag.jpg" class="card-img" alt="Biostimulants">
+                                <div class="card-img-overlay">
+                                    <h5>Biostimulants</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overlap-card">
+                            <div class="product-card border-0 shadow-lg overflow-hidden">
+                                <img src="images/Purple1.jpg" class="card-img" alt="Soil Improvers">
+                                <div class="card-img-overlay">
+                                    <h5>Soil Improvers</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-nav-btn next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="welcome-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 fade-in">
+                        <h2 class="section-title">Welcome to <span>SMIDI Fertilizer</span></h2>
+                        <p class="lead mb-4">We are a leading global manufacturer of specialty fertilizers for agriculture, turf & ornamentals, and hobby gardens.</p>
+                        <p>Our mission is to provide innovative plant nutrition solutions that enhance crop quality, improve yields, and promote sustainable agricultural practices. With decades of expertise and a commitment to research and development, we help growers worldwide achieve their production goals while minimizing environmental impact.</p>
+                        <p>From precision agriculture to ornamental horticulture, our comprehensive portfolio of products and services supports diverse growing needs across multiple segments and climates.</p>
+                    </div>
+                    <div class="col-lg-6 fade-in">
+                        <div class="img-container">
+                            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Plant Nutrition" class="welcome-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 order-lg-2 fade-in">
+                        <h2>Innovation in Plant Nutrition</h2>
+                        <p class="mb-4">SMIDI Fertilizer combines cutting-edge technology with agronomic expertise to develop advanced fertilizer solutions. Our products are designed to deliver nutrients efficiently, reduce waste, and support sustainable farming practices.</p>
+                        <p class="mb-4">We invest heavily in research and development, working closely with growers, agronomists, and research institutions to understand crop needs and develop solutions that address real-world challenges. Our controlled-release technologies, water-soluble formulations, and specialty products are trusted by professionals worldwide.</p>
+                        <a href="#" class="btn-read-more">Learn More About Us</a>
+                    </div>
+                    <div class="col-lg-6 order-lg-1 fade-in">
+                        <div class="img-container">
+                            <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&h=400&fit=crop" alt="Innovation" class="welcome-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2 class="text-center section-title mb-5">Featured Products</h2>
+                <br>
+                <a href="Product.html" style="display: inline-block; background: linear-gradient(135deg, #ffe259 0%, #45c270 100%); color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 500; font-size: 16px; box-shadow: 0 8px 20px rgba(255, 226, 89, 0.4); transition: all 0.3s ease;" onmouseover="this.style.background='linear-gradient(135deg,#45c270 0%,#ffe259 100%)'; this.style.transform='scale(1.05)';" onmouseout="this.style.background='linear-gradient(135deg,#ffe259 0%,#45c270 100%)'; this.style.transform='scale(1)';">More Products</a>
+                <br><br>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="product-card fade-in">
+                            <span class="product-badge">Water Soluble</span>
+                            <div class="product-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400" alt="Peters Professional" class="img-fluid">
+                            </div>
+                            <h5 class="mb-3">Peters Professional</h5>
+                            <p>Premium water-soluble fertilizer for professional horticulture. Provides complete nutrition for greenhouse crops, nurseries, and container plants with consistent results.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="product-card fade-in">
+                            <span class="product-badge">Controlled Release</span>
+                            <div class="product-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400" alt="Osmocote" class="img-fluid">
+                            </div>
+                            <h5 class="mb-3">Osmocote</h5>
+                            <p>World-leading controlled-release fertilizer technology. Delivers nutrients gradually over time, reducing application frequency and minimizing environmental impact.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="product-card fade-in">
+                            <span class="product-badge">Specialty</span>
+                            <div class="product-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=400" alt="Polysulphate" class="img-fluid">
+                            </div>
+                            <h5 class="mb-3">Polysulphate</h5>
+                            <p>Natural multi-nutrient fertilizer containing potassium, sulfur, magnesium, and calcium. Ideal for improving soil health and crop quality in organic and conventional systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="product-card fade-in">
+                            <span class="product-badge">Foliar</span>
+                            <div class="product-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400" alt="Agroleaf Power" class="img-fluid">
+                            </div>
+                            <h5 class="mb-3">Agroleaf Power</h5>
+                            <p>High-performance foliar fertilizer for rapid nutrient uptake. Corrects deficiencies quickly and supports plants during critical growth stages for maximum yield potential.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="Product.html" class="btn-read-more">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4">
+                        <h5><i class="fas fa-leaf"></i> SMIDI Fertilizer</h5>
+                        <p>Leading provider of specialty fertilizers and plant nutrition solutions. Dedicated to sustainable agriculture and innovative growing practices worldwide.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h5>Quick Links</h5>
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#products">Products</a>
+                        <a href="#solutions">Solutions</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Our Solutions</h5>
+                        <a href="#">Agriculture</a>
+                        <a href="#">Horticulture</a>
+                        <a href="#">Turf & Ornamentals</a>
+                        <a href="#">Hobby Gardens</a>
+                        <a href="#">Technical Support</a>
+                    </div>
+                    <div class="col-lg-3 mb-4">
+                        <h5>Contact Info</h5>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> India Office</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 (0) 124 4688 900</p>
+                        <p><i class="fas fa-envelope me-2"></i> info.india@smidi-group.com</p>
+                        <p><i class="fas fa-clock me-2"></i> Mon-Fri: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center pt-3">
+                    <p>&copy; 2025 SMIDI Fertilizer. All rights reserved. | Growing a Better Future</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            document.getElementById('preloader').classList.add('hidden');
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const ourProductsSection = document.getElementById('our-products');
+        
+        function revealOurProducts() {
+            const rect = ourProductsSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (rect.top < windowHeight * 0.8) {
+                ourProductsSection.classList.add('visible');
+            }
+        }
+
+        window.addEventListener('scroll', revealOurProducts);
+        revealOurProducts();
+
+        const track = document.getElementById('carouselTrack');
+        const cards = document.querySelectorAll('.overlap-card');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentIndex = 0;
+        const totalCards = cards.length;
+
+        function updateCarousel() {
+            cards.forEach((card, index) => {
+                card.classList.remove('center', 'adjacent');
+                
+                if (index === currentIndex) {
+                    card.classList.add('center');
+                } else if (index === currentIndex - 1 || index === currentIndex + 1) {
+                    card.classList.add('adjacent');
+                }
+            });
+
+            const cardWidth = cards[0].offsetWidth;
+            const gap = -80;
+            const offset = currentIndex * (cardWidth + gap);
+            const centerOffset = (track.parentElement.offsetWidth / 2) - (cardWidth / 2);
+            
+            track.style.transform = `translateX(${centerOffset - offset}px)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalCards;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        let autoplay = setInterval(nextSlide, 4000);
+
+        track.parentElement.addEventListener('mouseenter', () => {
+            clearInterval(autoplay);
+        });
+
+        track.parentElement.addEventListener('mouseleave', () => {
+            autoplay = setInterval(nextSlide, 4000);
+        });
+
+        updateCarousel();
+
+        window.addEventListener('resize', updateCarousel);
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

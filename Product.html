@@ -1,0 +1,1608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIDI Products - AR Catalog</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f9f5;
+            color: #1a3d0a;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1a8754;
+            padding: 0.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1a8754;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, #e8f5e9 0%, #f5f9f5 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #1a3d0a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 .highlight {
+            color: #1a8754;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Products Grid */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        @media (min-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #1a8754;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            color: #1a8754;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-label {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: #1a3d0a;
+        }
+
+        .product-actions {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1a8754;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #156841;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a8754;
+            border: 2px solid #1a8754;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f9f4;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 1200px;
+            width: 100%;
+            height: 90vh;
+            max-height: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .ar-viewer {
+            background: url('images/Screenshot 2025-11-05 181848.png') center/cover no-repeat;
+            background-color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        
+        .ar-viewer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .loading-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .loading-indicator.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1a8754;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ar-object {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .ar-controls {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .ar-control-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .ar-control-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .ar-instruction {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .product-details {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+
+        .product-details::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .product-details::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .product-details::-webkit-scrollbar-thumb {
+            background: #1a8754;
+            border-radius: 10px;
+        }
+
+        .product-details::-webkit-scrollbar-thumb:hover {
+            background: #156841;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-title {
+            font-size: 1.25rem;
+            color: #1a3d0a;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-product-badge {
+            display: inline-block;
+            background: #1a8754;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .modal-product-title {
+            font-size: 2rem;
+            color: #1a8754;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .modal-product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-list {
+            list-style: none;
+        }
+
+        .detail-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .detail-list li:before {
+            content: "•";
+            color: #1a8754;
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+        }
+
+        .crop-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .crop-tag {
+            background: #e8f5e9;
+            color: #1a8754;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .video-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .video-btn {
+            width: 100%;
+            background: #1a8754;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover {
+            background: #156841;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26,135,84,0.3);
+        }
+
+        .ar-view-btn {
+            width: 100%;
+            background: #1a8754;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .ar-view-btn:hover {
+            background: #156841;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26,135,84,0.3);
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .why-choose-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #1a3d0a;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid #e8f5e9;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-icon svg {
+            width: 60px;
+            height: 60px;
+            stroke: #1a8754;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            color: #1a8754;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+
+        .how-it-works-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #d4f1e3 0%, #a8e6cf 100%);
+            color: #1a8754;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            color: #1a3d0a;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a5c3a 0%, #1a8754 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-content p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 968px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                grid-template-columns: 1fr;
+                height: auto;
+                max-height: none;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .ar-viewer {
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="back-btn" onclick="window.history.back()">←</button>
+        <div class="logo">
+            <span>🌱</span>
+            <span>SMIDI Products</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Explore Our <span class="highlight">Product Range</span></h1>
+        <p>Scan QR codes to view products in augmented reality</p>
+    </section>
+
+    <div class="products-container">
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="why-choose-container">
+            <div class="section-header">
+                <h2>Why Choose AR Product Demos?</h2>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>3D Product Visualization</h3>
+                    <p>Transform 2D brochures into interactive 3D models</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <h3>QR Code Access</h3>
+                    <p>Instant AR experience with a simple scan</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>No App Required</h3>
+                    <p>WebAR technology works directly in browser</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Interactive Demos</h3>
+                    <h3>Interactive Demos</h3>
+                    <p>Rotate, zoom and explore products in AR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="how-it-works-container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Upload Product</h3>
+                    <p>Dealers upload 2D images and product details</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Generate QR Code</h3>
+                    <p>System creates unique QR codes for each product</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Experience AR</h3>
+                    <p>Farmers scan and view products in 3D AR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>🌱 SMIDI AR Demo System</h3>
+            <p>Revolutionizing agricultural product demonstrations</p>
+            <div class="footer-bottom">
+                <p>© 2025 SMIDI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AR Modal -->
+    <div class="modal" id="arModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            
+            <div class="ar-viewer">
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <span>Loading 3D Model...</span>
+                </div>
+                
+                <div class="ar-object" id="arObject">
+                    <model-viewer 
+                        id="modelViewer"
+                        alt="3D Product"
+                        ar
+                        ar-modes="webxr scene-viewer quick-look"
+                        camera-controls
+                        auto-rotate
+                        auto-rotate-delay="2000"
+                        rotation-per-second="30deg"
+                        shadow-intensity="1"
+                        exposure="1"
+                        camera-orbit="0deg 75deg 105%"
+                        min-camera-orbit="auto auto 50%"
+                        max-camera-orbit="auto auto 200%"
+                        interpolation-decay="200"
+                    ></model-viewer>
+                </div>
+                
+                <div class="ar-controls">
+                    <button class="ar-control-btn" title="Reset View" onclick="resetView()">↻</button>
+                    <button class="ar-control-btn" title="Zoom In" onclick="zoomIn()">+</button>
+                    <button class="ar-control-btn" title="Zoom Out" onclick="zoomOut()">−</button>
+                    <button class="ar-control-btn" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+                </div>
+                
+                <div class="ar-instruction">
+                    👆 Drag to rotate • Scroll to zoom • Auto-rotates when idle
+                </div>
+            </div>
+
+            <div class="product-details">
+                <div class="detail-section">
+                    <div class="modal-product-badge" id="modalBadge">100% Water Soluble</div>
+                    <h2 class="modal-product-title" id="modalProductTitle">SMIDI Fertilizer</h2>
+                    <p class="modal-product-description" id="modalProductDesc">High-quality fertilizer for enhanced crop growth</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">Product Details</h3>
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Pack Size:</span>
+                            <span class="spec-value" id="modalPackSize">1KG | 5KG | 25KG</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">NPK Ratio:</span>
+                            <span class="spec-value" id="modalNPK">19:19:19</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">Key Features</h3>
+                    <ul class="detail-list" id="modalFeatures"></ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">How to Use</h3>
+                    <ul class="detail-list" id="modalUsage"></ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">Suitable For</h3>
+                    <div class="crop-tags" id="modalCrops"></div>
+                </div>
+
+                <div class="detail-section video-section">
+                    <h3 class="detail-title">Video Tutorial</h3>
+                    <button class="video-btn">
+                        <span>▶</span>
+                        Watch Demo
+                    </button>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 'npk191919',
+                name: 'NPK 19:19:19',
+                description: 'Foliar Nutrition Balance - 100% Water Soluble',
+                badge: 'Balanced',
+                glbPath: 'glbs/npk-19-19-19.glb',
+                image: 'images/19-19-19.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '13:00:45',
+                features: [
+                    '100% Water Soluble',
+                    'High Potassium Content',
+                    'Fruit Quality Enhancement',
+                    'Disease Resistance',
+                    'Color & Taste Improvement'
+                ],
+                usage: [
+                    'Apply during fruit development',
+                    'Dose: 3-4 g/liter water',
+                    'Foliar or drip application',
+                    'Repeat at 10-day intervals'
+                ],
+                crops: ['Grapes', 'Banana', 'Mango', 'Citrus', 'All Fruits', 'Vegetables']
+            },
+            {
+                id: 'npk126100',
+                name: 'NPK 12:61:00',
+                description: 'Mono Ammonium Phosphate - 100% Water Soluble',
+                badge: 'High Phosphate',
+                glbPath: 'glbs/npk-12-61-00.glb',
+                image: 'images/12-61-00.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '12:61:00',
+                features: [
+                    '100% Water Soluble',
+                    'High Phosphorus Content',
+                    'Root Development',
+                    'Flowering Enhancement',
+                    'Early Growth Booster'
+                ],
+                usage: [
+                    'Apply at early growth stage',
+                    'Dose: 2-3 g/liter water',
+                    'Suitable for drip irrigation',
+                    'Best at flowering stage'
+                ],
+                crops: ['All Vegetables', 'Pulses', 'Oilseeds', 'Flowers', 'Fruits']
+            },
+            {
+                id: 'npk130045',
+                name: 'NPK 13:00:45',
+                description: 'Potassium Nitrate - 100% Water Soluble',
+                badge: 'High Potassium',
+                glbPath: 'glbs/npk-13-00-45.glb',
+                image: 'images/13-00-45.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '13:00:45',
+                features: [
+                    '100% Water Soluble',
+                    'High Quality Fertilizer',
+                    'Provides Energy to Plant',
+                    'Essential Nutrients',
+                    'Promotes Fruit and Flower Development'
+                ],
+                usage: [
+                    'Apply during fruiting and flowering stages',
+                    'Dose: 2-3 g/liter water',
+                    'Suitable for foliar spray and drip irrigation',
+                    'Use to enhance yield and quality'
+                ],
+                crops: ['All Vegetables', 'Fruits', 'Flowers', 'Pulses', 'Oilseeds']
+            },
+            {
+                id: 'npk134013',
+                name: 'NPK 13:40:13',
+                description: 'Mono Ammonium Phosphate - 100% Water Soluble',
+                badge: 'Balanced',
+                glbPath: 'glbs/npk-13-40-13.glb',
+                image: 'images/13-40-13.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '13:40:13',
+                features: [
+                    '100% Water Soluble',
+                    'Balanced Formula',
+                    'Root & Shoot Growth',
+                    'Yield Enhancement',
+                    'Complete Nutrition'
+                ],
+                usage: [
+                    'Apply throughout crop cycle',
+                    'Dose: 2.5-3 g/liter',
+                    'Suitable for all methods',
+                    'Weekly application recommended'
+                ],
+                crops: ['All Crops', 'Vegetables', 'Fruits', 'Field Crops']
+            },
+            {
+                id: 'npk005234',
+                name: 'NPK 00:52:34',
+                description: 'Mono Potassium Phosphate - 100% Water Soluble',
+                badge: 'Phosphate Rich',
+                glbPath: 'glbs/npk-00-52-34.glb',
+                image: 'images/00-52-34.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '00:52:34',
+                features: [
+                    '100% Water Soluble',
+                    'High P & K Content',
+                    'Flowering Stimulation',
+                    'Fruit Setting',
+                    'Quality Improvement'
+                ],
+                usage: [
+                    'Apply at flowering stage',
+                    'Dose: 2-3 g/liter',
+                    'Foliar spray recommended',
+                    '2-3 applications needed'
+                ],
+                crops: ['Tomato', 'Chili', 'Capsicum', 'All Vegetables', 'Fruits']
+            },
+            {
+                id: 'npk006020',
+                name: 'NPK 00:60:20',
+                description: 'Nurturing Growth, Enhancing Yields - 100% Water Soluble',
+                badge: 'Growth Enhancer',
+                glbPath: 'glbs/npk-00-60-20.glb',
+                image: 'images/00-60-20.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '00:60:20',
+                features: [
+                    '100% Water Soluble',
+                    'High Phosphorus',
+                    'Root Development',
+                    'Early Growth',
+                    'Transplant Shock Recovery'
+                ],
+                usage: [
+                    'Apply at transplanting',
+                    'Dose: 2-3 g/liter',
+                    'Root dipping solution',
+                    'Weekly foliar spray'
+                ],
+                crops: ['All Transplanted Crops', 'Vegetables', 'Seedlings']
+            },
+            {
+                id: 'npk000050',
+                name: 'NPK 00:00:50',
+                description: 'Sulphate of Potash - 100% Water Soluble',
+                badge: 'Pure Potash',
+                glbPath: 'glbs/npk-00-00-50.glb',
+                image: 'images/00-00-50.png',
+                packSize: '1KG | 5KG | 25KG',
+                npk: '00:00:50',
+                features: [
+                    '100% Water Soluble',
+                    'Pure Potassium Source',
+                    'Chloride Free',
+                    'Fruit Quality',
+                    'Sugar Content Boost'
+                ],
+                usage: [
+                    'Apply during fruit maturity',
+                    'Dose: 3-4 g/liter',
+                    'Foliar or drip irrigation',
+                    'Repeat every 2 weeks'
+                ],
+                crops: ['Grapes', 'Banana', 'Potato', 'All Fruits', 'Vegetables']
+            },
+            {
+                id: 'calcium',
+                name: 'Calcium Nitrate',
+                description: '100% Water Soluble Calcium Supplement',
+                badge: 'Calcium Rich',
+                glbPath: 'glbs/calcium-nitrate.glb',
+                image: 'images/calcium.png',
+                packSize: '5KG | 25KG',
+                npk: '15.5:0:0 + 19% Ca',
+                features: [
+                    '100% Water Soluble',
+                    'Calcium + Nitrogen',
+                    'Prevents Blossom End Rot',
+                    'Cell Wall Strength',
+                    'Improves Shelf Life'
+                ],
+                usage: [
+                    'Weekly foliar application',
+                    'Dose: 2-3 g/liter',
+                    'Drip irrigation compatible',
+                    'Throughout growing season'
+                ],
+                crops: ['Tomato', 'Capsicum', 'Leafy Vegetables', 'Apple', 'All Crops']
+            },
+            {
+                id: 'potassium',
+                name: 'Potassium Schoenite',
+                description: '100% Water Soluble Potassium Source',
+                badge: 'Specialty',
+                glbPath: 'glbs/potassium-schoenite.glb',
+                image: 'images/potassium.png',
+                packSize: '5KG | 25KG',
+                npk: 'K₂SO₄·MgSO₄',
+                features: [
+                    '100% Water Soluble',
+                    'Potassium + Magnesium + Sulfur',
+                    'Multi-Nutrient Source',
+                    'Chloride Free',
+                    'Premium Quality'
+                ],
+                usage: [
+                    'Apply during growth stages',
+                    'Dose: 3-4 g/liter',
+                    'Suitable for all crops',
+                    'Monthly application'
+                ],
+                crops: ['All Crops', 'Fruits', 'Vegetables', 'Field Crops']
+            },
+            {
+                id: 'microfert',
+                name: 'SMIDI Micro-Fert',
+                description: 'Micronutrients Mixture Grade II - For All Crops',
+                badge: 'Micronutrients',
+                glbPath: 'glbs/micro-fert.glb',
+                image: 'images/R.png',
+                packSize: '500ml | 1Ltr',
+                npk: 'Zn+Fe+Mn+Cu+B+Mo',
+                features: [
+                    'Complete Micronutrient Mix',
+                    'Chelated Formula',
+                    'High Bioavailability',
+                    'Prevents Deficiencies',
+                    'Enhances Chlorophyll'
+                ],
+                usage: [
+                    'Foliar spray: 2ml/liter',
+                    'Apply every 15 days',
+                    'Mix with pesticides',
+                    'Early morning application'
+                ],
+                crops: ['All Crops', 'Vegetables', 'Fruits', 'Cereals', 'Pulses']
+            },
+            {
+                id: 'ginger-special',
+                name: 'Ginger Special',
+                description: 'A specialized fertilizer blend designed to improve rhizome growth, size, and disease resistance in ginger crops.',
+                badge: 'Crop Specific',
+                glbPath: 'glbs/ginger.glb',
+                image: 'images/ginger.jpg',
+                packSize: '50KG',
+                npk: 'Specialty Blend',
+                features: [
+                    'Enhances rhizome size and weight',
+                    'Improves soil microbial activity',
+                    'Boosts resistance to root diseases',
+                    'Supports uniform growth and shoots'
+                ],
+                usage: [
+                    'Apply 25–30 kg per acre during early crop growth stage',
+                    'Can be used through basal application or side dressing',
+                    'Repeat after 40–45 days for best results'
+                ],
+                crops: ['Ginger']
+            },
+            {
+                id: 'cotton-special',
+                name: 'Cotton Special',
+                description: 'Nutrient-rich formula specially developed for increasing boll size, yield, and plant health in cotton crops.',
+                badge: 'Balanced Nutrition',
+                glbPath: 'glbs/cottonblue.glb',
+                image: 'images/cottonblue.jpg',
+                packSize: '50KG',
+                npk: 'Cotton Formula',
+                features: [
+                    'Increases boll retention and size',
+                    'Prevents flower and fruit dropping',
+                    'Improves resistance to sucking pests',
+                    'Enhances fiber quality and strength'
+                ],
+                usage: [
+                    'Apply 25 kg per acre at 30–35 days after sowing',
+                    'Second dose at flowering stage recommended',
+                    'Suitable for drip or broadcasting'
+                ],
+                crops: ['Cotton']
+            },
+            {
+                id: 'vegetable-special',
+                name: 'Vegetable Special',
+                description: 'A complete micronutrient and organic blended fertilizer for leafy and fruiting vegetables.',
+                badge: 'Multi-Crop',
+                glbPath: 'glbs/Red veg.glb',
+                image: 'images/Redveg.jpg',
+                packSize: '50KG',
+                npk: 'Vegetable Mix',
+                features: [
+                    'Enhances fruit size and color',
+                    'Improves flowering and fruit setting',
+                    'Prevents nutrient deficiencies like yellowing leaves',
+                    'Boosts shelf life of vegetables'
+                ],
+                usage: [
+                    'Use 20–25 kg per acre as basal or top dressing',
+                    'Can be repeated every 25–30 days',
+                    'Applicable for tomato, chili, brinjal, cauliflower, etc.'
+                ],
+                crops: ['Tomato', 'Chili', 'Brinjal', 'Cauliflower', 'All Vegetables']
+            },
+            {
+                id: 'maize-special',
+                name: 'Maize Special',
+                description: 'Special formulation for increasing cob size, grain filling, and root health in maize crops.',
+                badge: 'Yield Booster',
+                glbPath: 'glbs/makaspecial.glb',
+                image: 'images/maka.jpg',
+                packSize: '50KG',
+                npk: 'Maize Formula',
+                features: [
+                    'Enhances root development',
+                    'Improves cob length and grain density',
+                    'Prevents leaf yellowing and stunted growth',
+                    'Boosts resistance to lodging and stress'
+                ],
+                usage: [
+                    'Apply 20–25 kg per acre at knee-high stage',
+                    'Second application before tasseling is beneficial'
+                ],
+                crops: ['Maize', 'Sweet Corn', 'Baby Corn']
+            },
+            {
+                id: 'sugarcane-special',
+                name: 'Sugarcane Special',
+                description: 'Advanced nutrient mix developed to increase cane girth, juice recovery, and sugar content.',
+                badge: 'High Recovery',
+                glbPath: 'glbs/sugarcangreen.glb',
+                image: 'images/lightgreen.jpg',
+                packSize: '50KG',
+                npk: 'Sugarcane Mix',
+                features: [
+                    'Improves tillering and cane density',
+                    'Enhances sucrose content in juice',
+                    'Strengthens stem and reduces pest attack',
+                    'Boosts ratoon crop yield'
+                ],
+                usage: [
+                    'Apply 30 kg per acre at 45–50 days after planting',
+                    'Repeat after 60 days if needed'
+                ],
+                crops: ['Sugarcane']
+            },
+            {
+                id: 'onion-special',
+                name: 'Onion Special',
+                description: 'Customized nutritional formula for improving bulb size, color, and shelf life in onion cultivation.',
+                badge: 'Bulb Enhancer',
+                glbPath: 'glbs/onion bag 3d model.glb',
+                image: 'images/onion.jpg',
+                packSize: '50KG',
+                npk: 'Onion Formula',
+                features: [
+                    'Increases bulb size and weight',
+                    'Enhances red color and firmness',
+                    'Prevents fungal and basal rot diseases',
+                    'Improves storage quality'
+                ],
+                usage: [
+                    'Apply 20–25 kg per acre during early bulb formation stage',
+                    'Suitable for red, white, and hybrid onions'
+                ],
+                crops: ['Onion', 'Garlic']
+            },
+            {
+                id: 'smidi-silicon',
+                name: 'Smidi Silicon',
+                description: 'Silicon-based nutrient that strengthens plant structure, improves drought resistance, and increases crop yield.',
+                badge: 'Stress Protector',
+                glbPath: 'glbs/silicon packaging bag 3d model.glb',
+                image: 'images/siliconbag.jpg',
+                packSize: '50KG',
+                npk: 'Silicon Rich',
+                features: [
+                    'Improves plant cell wall strength',
+                    'Reduces water loss and stress',
+                    'Enhances resistance against fungal diseases',
+                    'Improves nutrient uptake efficiency'
+                ],
+                usage: [
+                    'Apply 15–20 kg per acre through soil or drip',
+                    'Use during early vegetative stage'
+                ],
+                crops: ['All Field Crops', 'Horticulture Crops']
+            },
+            {
+                id: 'prom-fertilizer',
+                name: 'Smidi Krushil PROM',
+                description: 'Phosphate Rich Organic Manure (PROM) that provides slow-release phosphorus along with organic carbon.',
+                badge: 'Organic Phosphate',
+                glbPath: 'glbs/Dark green.glb',
+                image: 'images/Dark green.jpg',
+                packSize: '50KG',
+                npk: 'Organic PROM',
+                features: [
+                    'Improves soil fertility and structure',
+                    'Provides long-duration phosphorus supply',
+                    'Enhances root development',
+                    'Eco-friendly and residue-free'
+                ],
+                usage: [
+                    'Apply 50 kg per acre as basal dose before sowing',
+                    'Mix well with soil for best results'
+                ],
+                crops: ['Cereals', 'Pulses', 'Oilseeds', 'Vegetables']
+            },
+            {
+                id: 'zinc-phosphate',
+                name: 'Smidi Krushil Zinc Phosphate 16%',
+                description: 'Zinc-enriched phosphate fertilizer for correction of zinc deficiency and improved flowering.',
+                badge: 'Micro & Macro Mix',
+                glbPath: 'glbs/Purple1zinc.glb',
+                image: 'images/Purple1.jpg',
+                packSize: '50KG',
+                npk: '16% Zinc',
+                features: [
+                    'Corrects zinc deficiency efficiently',
+                    'Improves root growth and enzyme activity',
+                    'Enhances flowering and grain formation',
+                    'Suitable for all soil types'
+                ],
+                usage: [
+                    'Apply 20–25 kg per acre at sowing or transplanting',
+                    'Can be used in basal or side dressing'
+                ],
+                crops: ['Wheat', 'Paddy', 'Maize', 'Vegetables', 'Oilseeds']
+            },
+            {
+                id: 'turmeric-special',
+                name: 'Turmeric Special',
+                description: 'Special nutrient mix formulated to enhance rhizome development, color, and curcumin content in turmeric.',
+                badge: 'Rhizome Booster',
+                glbPath: 'glbs/yelhaldi.glb',
+                image: 'images/haldiyello.jpg',
+                packSize: '50KG',
+                npk: 'Turmeric Formula',
+                features: [
+                    'Enhances rhizome size and branching',
+                    'Improves curcumin content and color',
+                    'Prevents leaf spot and root diseases',
+                    'Boosts overall yield and quality'
+                ],
+                usage: [
+                    'Apply 25–30 kg per acre after 35–40 days of planting',
+                    'Second dose during rhizome bulking stage'
+                ],
+                crops: ['Turmeric']
+            }
+        ];
+
+        // ========================================
+        // GLOBAL VARIABLES
+        // ========================================
+        let currentProduct = null;
+        let autoRotateTimeout = null;
+
+        // ========================================
+        // INITIALIZE PRODUCTS GRID
+        // ========================================
+        function initProducts() {
+            const grid = document.getElementById('productsGrid');
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.setAttribute('data-product-id', product.id);
+                card.onclick = (e) => {
+                    if (!e.target.closest('.btn')) {
+                        openModal(product.id);
+                    }
+                };
+                
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-badge">${product.badge}</div>
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-title">${product.name}</h2>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Pack Size:</span>
+                                <span class="spec-value">${product.packSize}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">NPK Ratio:</span>
+                                <span class="spec-value">${product.npk}</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); openModal('${product.id}');">
+                                <span>👁️</span>
+                                View in AR
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // ========================================
+        // OPEN AR MODAL
+        // ========================================
+        function openModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            if (!currentProduct) return;
+
+            const modal = document.getElementById('arModal');
+            const modelViewer = document.getElementById('modelViewer');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            // Show loading
+            loadingIndicator.classList.add('show');
+
+            // Update product info
+            document.getElementById('modalBadge').textContent = currentProduct.badge;
+            document.getElementById('modalProductTitle').textContent = currentProduct.name;
+            document.getElementById('modalProductDesc').textContent = currentProduct.description;
+            document.getElementById('modalPackSize').textContent = currentProduct.packSize;
+            document.getElementById('modalNPK').textContent = currentProduct.npk;
+
+            // Features
+            const featuresList = document.getElementById('modalFeatures');
+            featuresList.innerHTML = currentProduct.features.map(f => `<li>${f}</li>`).join('');
+
+            // Usage
+            const usageList = document.getElementById('modalUsage');
+            usageList.innerHTML = currentProduct.usage.map(u => `<li>${u}</li>`).join('');
+
+            // Crops
+            const cropsTags = document.getElementById('modalCrops');
+            cropsTags.innerHTML = currentProduct.crops.map(c => `<span class="crop-tag">${c}</span>`).join('');
+
+            // Load 3D model
+            modelViewer.src = currentProduct.glbPath;
+            
+            // Hide loading when model loads
+            modelViewer.addEventListener('load', () => {
+                loadingIndicator.classList.remove('show');
+            }, { once: true });
+
+            // Handle loading error
+            modelViewer.addEventListener('error', () => {
+                loadingIndicator.classList.remove('show');
+                console.error('Failed to load 3D model:', currentProduct.glbPath);
+                alert('Failed to load 3D model. Please check the file path.');
+            }, { once: true });
+
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset view
+            resetView();
+        }
+
+        // ========================================
+        // CLOSE MODAL
+        // ========================================
+        function closeModal() {
+            const modal = document.getElementById('arModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            if (autoRotateTimeout) {
+                clearTimeout(autoRotateTimeout);
+            }
+        }
+
+        // ========================================
+        // AR CONTROL FUNCTIONS
+        // ========================================
+        function resetView() {
+            const modelViewer = document.getElementById('modelViewer');
+            modelViewer.cameraOrbit = "0deg 75deg 105%";
+            modelViewer.fieldOfView = "auto";
+        }
+
+        function zoomIn() {
+            const modelViewer = document.getElementById('modelViewer');
+            const currentOrbit = modelViewer.getCameraOrbit();
+            const newRadius = Math.max(currentOrbit.radius * 0.8, 0.5);
+            modelViewer.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+        }
+
+        function zoomOut() {
+            const modelViewer = document.getElementById('modelViewer');
+            const currentOrbit = modelViewer.getCameraOrbit();
+            const newRadius = Math.min(currentOrbit.radius * 1.2, 2);
+            modelViewer.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+        }
+
+        function toggleFullscreen() {
+            const viewer = document.querySelector('.ar-viewer');
+            if (!document.fullscreenElement) {
+                viewer.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // ========================================
+        // LAUNCH AR VIEW
+        // ========================================
+        function launchAR() {
+            const modelViewer = document.getElementById('modelViewer');
+            
+            if (modelViewer.canActivateAR) {
+                modelViewer.activateAR();
+            } else {
+                alert('AR is not supported on this device. Please use an AR-compatible mobile device (iOS 12+ or Android 7.0+ with ARCore support).');
+            }
+        }
+
+        // ========================================
+        // QR CODE FUNCTIONALITY
+        // ========================================
+        //function showQRCode(productId) {
+          //  const product = products.find(p => p.id === productId);
+            //if (!product) return;
+
+            //const arURL = window.location.origin + window.location.pathname + '?product=' + productId + '&ar=true';
+            
+            //alert(`QR Code for ${product.name}\n\nScan this URL to view in AR:\n${arURL}\n\n(You can integrate a QR code library like qrcode.js for visual QR codes)`);
+        //}
+
+        // ========================================
+        // HANDLE DIRECT AR LAUNCH FROM URL
+        // ========================================
+        function checkARLaunch() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            const arMode = urlParams.get('ar');
+
+            if (productId && arMode === 'true') {
+                setTimeout(() => {
+                    openModal(productId);
+                    setTimeout(() => {
+                        launchAR();
+                    }, 1000);
+                }, 500);
+            }
+        }
+
+        // ========================================
+        // EVENT LISTENERS
+        // ========================================
+        
+        // Close modal on outside click
+        document.getElementById('arModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ESC key to close
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Auto-rotate control
+        const modelViewer = document.getElementById('modelViewer');
+        
+        modelViewer.addEventListener('camera-change', () => {
+            if (autoRotateTimeout) {
+                clearTimeout(autoRotateTimeout);
+            }
+            modelViewer.autoRotate = false;
+            
+            autoRotateTimeout = setTimeout(() => {
+                modelViewer.autoRotate = true;
+            }, 3000);
+        });
+
+        // Mouse wheel zoom
+        modelViewer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 1.1 : 0.9;
+            const currentOrbit = modelViewer.getCameraOrbit();
+            const newRadius = Math.max(0.5, Math.min(2, currentOrbit.radius * delta));
+            modelViewer.cameraOrbit = `${currentOrbit.theta}rad ${currentOrbit.phi}rad ${newRadius}m`;
+        }, { passive: false });
+
+        // AR status events
+        modelViewer.addEventListener('ar-status', (event) => {
+            if (event.detail.status === 'not-presenting') {
+                console.log('AR session ended');
+            } else if (event.detail.status === 'session-started') {
+                console.log('AR session started');
+            }
+        });
+
+        modelViewer.addEventListener('load', () => {
+            console.log('3D model loaded successfully');
+        });
+
+        // ========================================
+        // INITIALIZE ON PAGE LOAD
+        // ========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initProducts();
+            checkARLaunch();
+        });
+    </script>
+</body>
+</html>
